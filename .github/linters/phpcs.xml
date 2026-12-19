@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset xmlns:xsi="http://w3.org" xsi:noNamespaceSchemaLocation="vendor/squizlabs/php_codesniffer/phpcs.xsd">
+    <description>Project coding standard</description>
+    <rule ref="PSR12"/>
+    <rule ref="Generic.Files.LineLength">
+        <exclude-pattern>src/Migrations/*</exclude-pattern>
+    </rule>
+    <file>src</file>
+    <file>tests</file>
+</ruleset>

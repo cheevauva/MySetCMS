@@ -24,6 +24,18 @@ doctrine:
                 dir: '%kernel.project_dir%/src/Ban/Entity'
                 prefix: 'App\Ban\Entity'
                 alias: Ban
+            Block:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Block/Entity'
+                prefix: 'App\Block\Entity'
+                alias: Block
+            SmartFrase:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/SmartFrase/Entity'
+                prefix: 'App\SmartFrase\Entity'
+                alias: SmartFrase
 
 when@test:
     doctrine:

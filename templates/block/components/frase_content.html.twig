@@ -1,0 +1,8 @@
+{% if frase %}
+    {{ frase.text }}
+    {% if frase.author %}
+        <div class="frase-author">— {{ frase.author }}</div>
+    {% endif %}
+{% else %}
+    <em>Фразы пока не добавлены.</em>
+{% endif %}

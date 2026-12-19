@@ -1,0 +1,3 @@
+{% for block in this.blocks %}
+    {{ component(block.type, {block: block}) }}
+{% endfor %}
