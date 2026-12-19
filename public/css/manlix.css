@@ -1,0 +1,219 @@
+a:link	{
+    color: #000000;
+    text-decoration: none;
+}
+a:active	{
+    color: #000000;
+    text-decoration: none;
+}
+a:visited	{
+    color: #000000;
+    text-decoration: none;
+}
+a:hover	{
+    color: #de0000;
+    text-decoration: none;
+}
+.quote  {
+    border: 1px #CCCCCC solid;
+    background-color: #FDFDFD;
+    padding: 2px;
+}
+.name	{
+    border: 1px;
+    border-style: solid;
+    height: 16px;
+    border-color: #000000;
+    background-color: #ffe6b7;
+    font-family: Verdana, Helvetica, sans-serif;
+    font-size: 10px;
+    color: #de0000;
+}
+.submit	{
+    border: 0px;
+    height: 14px;
+    background-color: #ffe6b7;
+    font-family: Verdana, Helvetica, sans-serif;
+    font-size: 10px;
+    color: #000000;
+}
+body {
+    font-family: Verdana, Helvetica, sans-serif;
+    scrollbar-darkshadow-color: #faad1e;
+    scrollbar-track-color: #faedca;
+    scrollbar-face-color: #faad1e;
+    background-image: url('../images/bg.gif');
+    background-repeat: repeat;
+    background-position: top left;
+}
+input, textarea, select {
+    background-color: #ffffff;
+    border : #faad1e 1px solid;
+    font-size: 12px;
+    line-height: 10pt;
+    font-family: Verdana, Helvetica, sans-serif;
+    font-size: 9px
+}
+
+.downloads {
+    border:1px solid black;
+    font-size:11px;
+}
+.downloads2 {
+    border:1px dashed black;
+    font-size:11px;
+}
+
+.tooltip {
+    border: 1px solid;
+    top: 0px;
+    left: 0px;
+    z-index:4;
+    display: none;
+    width: 150px;
+    position: absolute;
+    background-color: #FFFFFF;
+    visibility:hidden;
+}
+
+.galnosel {
+    cursor: hand;
+    border:1px solid #606060;
+    background-Color: #fff;
+}
+.galsel {
+    cursor: hand;
+    border:1px solid #606060;
+    background-Color: #DDDDDD;
+}
+
+.admnosel {
+    cursor: hand;
+    border:1px solid #606060;
+    background-Color: #fff;
+}
+.admsel {
+    cursor: hand;
+    border:1px solid #606060;
+    background-Color: #DDDDDD;
+}
+.admtables {
+    cursor: hand;
+    border:1px dashed black;
+}
+.admddpanel {
+    cursor: hand;
+    border: 1px #CCCCCC solid;
+    background-color: #FDFDFD;
+    display: none;
+    visibility:hidden;
+}
+
+.floodbox_bar {
+    border: 1px dashed black;
+}
+.floodbox_body {
+    width:110px;
+    border: 1px dashed black;
+}
+
+.chat_bar {
+    border: 1px dashed black;
+}
+.chat_body {
+    margin-left:10px;
+    width:650px;
+    border: 1px dashed black;
+}
+.chat {
+    background-Color: #ffffff;
+}
+.chatbody {
+    margin-top:5px;
+    border:1px dashed black;
+    background-Color: #faedca;
+}
+
+.block_border {
+    border:1px dashed black;
+}
+
+.calendar {
+    border:1px double black;
+}
+
+
+body {
+    margin: 8px;
+    background-image: url('../images/bg.gif');
+    background-repeat: repeat;
+    background-position: top left;
+    font-family: Verdana, Tahoma, Arial, sans-serif;
+    font-size: 11px; /* заменяет <font size="1"> */
+    color: #000000;
+}
+
+/* Внешняя таблица каркаса */
+table.layout-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 0;
+}
+
+table.layout-table > tbody > tr > td {
+    padding: 3px;
+    vertical-align: top;
+}
+
+/* Колонки макета */
+td.col-left {
+    width: 150px;
+}
+
+td.col-center {
+    width: 100%;
+}
+
+td.col-right {
+    width: 150px;
+    text-align: right;
+}
+
+/* Внутренние таблицы-блоки (аналог border=0 cellspacing=1 cellpadding=3 bgcolor="#faad1e" width="100%") */
+table.box-table {
+    width: 100%;
+    background-color: #faad1e;
+    border: 0;
+    border-collapse: separate;
+    border-spacing: 1px; /* заменяет cellspacing="1" */
+}
+
+table.box-table td {
+    padding: 3px; /* заменяет cellpadding="3" */
+}
+
+/* Ячейка логотипа в шапке */
+td.box-logo {
+    background-color: #f9eac1;
+    text-align: center;
+}
+
+/* Заголовок блока и футер */
+td.box-header,
+td.box-footer {
+    background-color: #fce1ae;
+    text-align: center;
+    color: maroon;
+    font-weight: bold;
+}
+
+/* Основная область с текстом */
+td.box-content {
+    background-color: #faedca;
+    width: 99%;
+}
+
+/* Ссылки в футере */
+td.box-footer a {
+    color: maroon;
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}{{ title|default('MySetCMS') }}{% endblock %}</title>
+        <link rel="stylesheet" href="{{ asset('css/manlix.css') }}">
+        {% block stylesheets %}
+        {% endblock %}
+
+        {% block javascripts %}
+        {% endblock %}
+
+        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
+        {% if frankenphp_hot_reload %}
+            <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
+            <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
+            <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
+        {% endif %}
+    </head>
+    <body>
+        <table class="layout-table">
+            <tr>
+                <td colspan="3">
+                    <table class="box-table">
+                        <tr>
+                            <td class="box-logo">
+                                MySetCMS
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-left">
+                    {% block left_blocks %}{% endblock %}
+                </td>
+
+                <td class="col-center">
+                    <table class="box-table">
+                        <tr>
+                            <td class="box-header">.: {{ title|default('') }} :.</td>
+                        </tr>
+                        <tr>
+                            <td class="box-content">
+                                {% block body %}{% endblock %}
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+
+                <td class="col-right">
+                    {% block right_blocks %}{% endblock %}
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="3">
+                    <table class="box-table">
+                        <tr>
+                            <td class="box-footer">
+                                [ &copy; {{ company|default('Company') }} | {{ "now"|date("Y") }} | <a href="mailto:{{ wmaster|default('admin@example.com') }}">WebMaster</a> ]
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </body>
+</html>
