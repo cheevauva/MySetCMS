@@ -1,0 +1,5 @@
+name: 'Custom Super-Linter'
+description: 'Super-Linter with updated PHP 8.5 and ext-xml'
+runs:
+    using: 'docker'
+    image: 'Dockerfile'
