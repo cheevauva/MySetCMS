@@ -1,0 +1,77 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Ban\Entity;
+
+use App\Ban\Repository\BannedIpRepository;
+use DateTimeImmutable;
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity(repositoryClass: BannedIpRepository::class)]
+#[ORM\Table(name: 'banned_ips')]
+class BannedIp
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(length: 45, unique: true)]
+    private string $ip;
+
+    #[ORM\Column(nullable: true)]
+    private ?DateTimeImmutable $expiresAt;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $reason;
+
+    #[ORM\Column]
+    private DateTimeImmutable $createdAt;
+
+    public function __construct(
+        string $ip,
+        ?DateTimeImmutable $expiresAt = null,
+        ?string $reason = null,
+    ) {
+        $this->ip = $ip;
+        $this->expiresAt = $expiresAt;
+        $this->reason = $reason;
+        $this->createdAt = new DateTimeImmutable();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getIp(): string
+    {
+        return $this->ip;
+    }
+
+    public function getExpiresAt(): ?DateTimeImmutable
+    {
+        return $this->expiresAt;
+    }
+
+    public function setExpiresAt(?DateTimeImmutable $expiresAt): void
+    {
+        $this->expiresAt = $expiresAt;
+    }
+
+    public function getReason(): ?string
+    {
+        return $this->reason;
+    }
+
+    public function setReason(?string $reason): void
+    {
+        $this->reason = $reason;
+    }
+
+    public function getCreatedAt(): DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+}
