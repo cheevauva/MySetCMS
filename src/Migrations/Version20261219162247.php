@@ -27,16 +27,17 @@ final class Version20261219162247 extends AbstractMigration
                 is_enabled BOOLEAN NOT NULL,
                 visibility VARCHAR(255) NOT NULL,
                 position INT NOT NULL,
+                content TEXT NOT NULL,
                 PRIMARY KEY (id)
             )
         SQL);
         $this->addSql(<<<'SQL'
-            INSERT INTO blocks (group_name, title, type, is_enabled, visibility, position)
+            INSERT INTO blocks (group_name, title, type, is_enabled, visibility, position, content)
             VALUES
-                ('left_blocks', 'Пустой блок', 'EmptyBlock', true, 'all', 1),
-                ('left_blocks', 'Вход', 'GuestLoginBlock', true, 'guest', 2),
-                ('right_blocks', 'Случайный умник', 'SmartFraseBlock', true, 'all', 1),
-                ('right_blocks', 'Выбор темы', 'ThemeSwitcherBlock', true, 'all', 2)
+                ('left_blocks', 'Простой блок', 'SimpleBlock', true, 'all', 1, 'Привет, мир!'),
+                ('left_blocks', 'Вход', 'GuestLoginBlock', true, 'guest', 2, ''),
+                ('right_blocks', 'Случайный умник', 'SmartFraseBlock', true, 'all', 1, ''),
+                ('right_blocks', 'Выбор темы', 'ThemeSwitcherBlock', true, 'all', 2, '')
         SQL);
     }
 

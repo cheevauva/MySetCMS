@@ -22,10 +22,13 @@ class Block
     private string $groupName = 'left_blocks';
 
     #[ORM\Column(length: 255)]
-    private string $title = 'Пустой блок';
+    private string $title = 'Простой блок';
 
     #[ORM\Column(length: 50)]
-    private string $type = 'EmptyBlock';
+    private string $type = 'SimpleBlock';
+
+    #[ORM\Column]
+    private string $content = 'Простой текст';
 
     #[ORM\Column]
     private bool $isEnabled = true;
@@ -56,6 +59,11 @@ class Block
         return $this->type;
     }
 
+    public function getContent(): string
+    {
+        return $this->content;
+    }
+
     public function isEnabled(): bool
     {
         return $this->isEnabled;
@@ -74,6 +82,13 @@ class Block
     public function setPosition(int $position): static
     {
         $this->position = $position;
+
+        return $this;
+    }
+
+    public function setContent(string $content): static
+    {
+        $this->content = $content;
 
         return $this;
     }
