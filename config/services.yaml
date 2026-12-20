@@ -1,11 +1,11 @@
 parameters:
     app.themes: '%env(csv:APP_THEMES)%'
-    app.default_theme: '%env(APP_DEFAULT_THEME)%'
+    app.default_theme: '%env(APP_THEME_DEFAULT)%'
     
 services:
     _defaults:
-        autowire: true      # Automatically injects dependencies in your services.
-        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+        autowire: true
+        autoconfigure: true
         
     App\:
         resource: '../src/'

@@ -62,8 +62,11 @@ class ResetPasswordController extends AbstractController
     }
 
     #[Route('/user/reset/{token}', name: 'app_reset_password')]
-    public function reset(Request $request, UserPasswordHasherInterface $passwordHasher, ?string $token = null): Response
-    {
+    public function reset(
+        Request $request,
+        UserPasswordHasherInterface $passwordHasher,
+        ?string $token = null
+    ): Response {
         if ($token) {
             $this->storeTokenInSession($token);
 
@@ -71,7 +74,7 @@ class ResetPasswordController extends AbstractController
         }
 
         $token = $this->getTokenFromSession();
-        
+
         if (null === $token) {
             throw $this->createNotFoundException('No reset password token found in the URL or in the session.');
         }
@@ -142,7 +145,7 @@ class ResetPasswordController extends AbstractController
 
         $email = (new TemplatedEmail())
             ->from(new Address('mailer@your-domain.com', 'name'))
-            ->to((string) $user->getEmail())
+            ->to($user->getEmail())
             ->subject('Your password reset request')
             ->htmlTemplate('@theme/user/reset_password/email.html.twig')
             ->context([

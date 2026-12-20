@@ -17,13 +17,12 @@ class ThemeController extends AbstractController
     public function switch(Request $request, ThemeResolver $themeResolver): Response
     {
         $theme = (string) $request->request->get('theme', '');
-        
+
         if (!$themeResolver->isValidTheme($theme)) {
             throw $this->createNotFoundException('Тема не найдена');
         }
 
-        $referer = $request->headers->get('referer');
-        $response = !empty($referer) ? $this->redirect($referer) : $this->redirectToRoute('app_home');
+        $response = $this->redirectToRoute('app_home');
 
         $cookie = Cookie::create(ThemeResolver::COOKIE_NAME)
             ->withValue($theme)

@@ -10,6 +10,9 @@ use Doctrine\ORM\Mapping as ORM;
 use SymfonyCasts\Bundle\ResetPassword\Model\ResetPasswordRequestInterface;
 use SymfonyCasts\Bundle\ResetPassword\Model\ResetPasswordRequestTrait;
 
+/**
+ * @implements ResetPasswordRequestInterface<User>
+ */
 #[ORM\Entity(repositoryClass: ResetPasswordRequestRepository::class)]
 class ResetPasswordRequest implements ResetPasswordRequestInterface
 {
@@ -39,6 +42,6 @@ class ResetPasswordRequest implements ResetPasswordRequestInterface
     #[\Override]
     public function getUser(): User
     {
-        return $this->user;
+        return $this->user ?? throw new \Exception('Пользователь не задан');
     }
 }

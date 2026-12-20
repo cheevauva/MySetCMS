@@ -8,6 +8,7 @@ use App\Ban\Entity\BannedIp;
 use DateTimeImmutable;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\DBAL\Types\Types;
 
 /**
  * @extends ServiceEntityRepository<BannedIp>
@@ -26,7 +27,7 @@ final class BannedIpRepository extends ServiceEntityRepository
             ->where('b.ip = :ip')
             ->andWhere('b.expiresAt IS NULL OR b.expiresAt > :now')
             ->setParameter('ip', $ip)
-            ->setParameter('now', new DateTimeImmutable())
+            ->setParameter('now', new DateTimeImmutable(), Types::DATETIME_IMMUTABLE)
             ->setMaxResults(1)
             ->getQuery()
             ->getOneOrNullResult();
@@ -40,7 +41,7 @@ final class BannedIpRepository extends ServiceEntityRepository
             ->delete()
             ->where('b.expiresAt IS NOT NULL')
             ->andWhere('b.expiresAt <= :now')
-            ->setParameter('now', new DateTimeImmutable())
+            ->setParameter('now', new DateTimeImmutable(), Types::DATETIME_IMMUTABLE)
             ->getQuery()
             ->execute();
     }

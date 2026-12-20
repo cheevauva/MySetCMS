@@ -88,4 +88,5 @@ jobs:
           VALIDATE_NATURAL_LANGUAGE: false
           VALIDATE_YAML_PRETTIER: false
           VALIDATE_JSCPD: false
+          VALIDATE_PHP_PHPSTAN: false
           FILTER_REGEX_EXCLUDE: .*/(config|bin|public|var|vendor)/.*|.*/src/Kernel\.php

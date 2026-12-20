@@ -10,7 +10,7 @@ use Twig\Source;
 
 class ThemeLoaderDecorator implements LoaderInterface
 {
-    private const THEME_PREFIX = '@theme/';
+    private const string THEME_PREFIX = '@theme/';
 
     public function __construct(
         private LoaderInterface $innerLoader,

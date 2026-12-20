@@ -32,6 +32,9 @@ class BlockGroup
         );
     }
 
+    /**
+     * @return array<BlockVisibility>
+     */
     private function resolveAllowedVisibilities(): array
     {
         $visibilities = [

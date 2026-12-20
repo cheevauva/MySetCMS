@@ -31,7 +31,9 @@
         "twig/twig": "^2.12|^3.0"
     },
     "require-dev": {
-        "symfony/maker-bundle": "^1.68"
+        "squizlabs/php_codesniffer": "^4.0",
+        "symfony/maker-bundle": "^1.68",
+        "vimeo/psalm": "^7.45"
     },
     "config": {
         "allow-plugins": {

@@ -21,8 +21,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /** @phpstan-ignore property.unusedType */
     private ?int $id = null;
 
+    /** @var non-empty-string */
     #[ORM\Column(length: 180, unique: true)]
-    private string $email = '';
+    private string $email;
 
     /** @var list<string> */
     #[ORM\Column]
@@ -44,10 +45,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->email;
     }
 
+    /**
+     * @param non-empty-string $email
+     */
     public function setEmail(string $email): static
     {
         $this->email = $email;
-        
+
         return $this;
     }
 
@@ -57,21 +61,20 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->email;
     }
 
-    /** @return list<string> */
     #[\Override]
     public function getRoles(): array
     {
-        $roles = $this->roles;
-        $roles[] = 'ROLE_USER';
-
-        return array_unique($roles);
+        return array_filter(array_unique([
+            ...$this->roles,
+            'ROLE_USER'
+        ]));
     }
 
     /** @param list<string> $roles */
     public function setRoles(array $roles): static
     {
         $this->roles = $roles;
-        
+
         return $this;
     }
 
@@ -84,7 +87,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setPassword(string $password): static
     {
         $this->password = $password;
-        
+
         return $this;
     }
 
@@ -104,4 +107,3 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 }
-

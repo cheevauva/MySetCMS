@@ -26,3 +26,7 @@ indent_style = unset
 
 [Makefile]
 indent_style = tab
+
+[psalm.xml,.github/linters/psalm.xml,phpcs.xml.dist]
+indent_style = space
+indent_size = 4

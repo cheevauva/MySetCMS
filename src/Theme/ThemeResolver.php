@@ -26,7 +26,7 @@ class ThemeResolver
     public function getCurrentTheme(): string
     {
         $request = $this->requestStack->getCurrentRequest();
-        
+
         if ($request === null) {
             return $this->defaultTheme;
         }
