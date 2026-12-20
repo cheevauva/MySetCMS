@@ -23,11 +23,11 @@ class ThemeController extends AbstractController
         }
 
         $referer = $request->headers->get('referer');
-        $response = $referer ? $this->redirect($referer) : $this->redirectToRoute('app_home');
+        $response = !empty($referer) ? $this->redirect($referer) : $this->redirectToRoute('app_home');
 
         $cookie = Cookie::create(ThemeResolver::COOKIE_NAME)
             ->withValue($theme)
-            ->withExpires(strtotime('+1 year'))
+            ->withExpires(new \DateTimeImmutable('+1 year')->getTimestamp())
             ->withPath('/')
             ->withSameSite(Cookie::SAMESITE_LAX);
 

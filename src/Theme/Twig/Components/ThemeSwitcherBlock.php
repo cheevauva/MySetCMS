@@ -12,6 +12,7 @@ use Twig\Environment;
 #[AsTwigComponent(name: 'ThemeSwitcherBlock', template: 'block/components/block.html.twig')]
 class ThemeSwitcherBlock
 {
+    /** @psalm-suppress PropertyNotSetInConstructor */
     public Block $block;
 
     public function __construct(

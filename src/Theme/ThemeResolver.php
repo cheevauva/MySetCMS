@@ -9,7 +9,7 @@ use Symfony\Component\HttpFoundation\RequestStack;
 
 class ThemeResolver
 {
-    public const COOKIE_NAME = 'app_theme';
+    public const string COOKIE_NAME = 'app_theme';
 
     /**
      * @param string[] $availableThemes
@@ -31,7 +31,7 @@ class ThemeResolver
             return $this->defaultTheme;
         }
 
-        $theme = (string) $request->cookies->get(self::COOKIE_NAME, '');
+        $theme = $request->cookies->get(self::COOKIE_NAME, '');
 
         if ($theme !== '' && in_array($theme, $this->availableThemes, true)) {
             return $theme;
