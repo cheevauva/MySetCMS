@@ -1,7 +1,10 @@
 # yaml-language-server: $schema=../schema.json
 twig:
     file_name_pattern: '*.twig'
-
+    default_path: '%kernel.project_dir%/templates'
+    paths:
+        '%kernel.project_dir%/templates/manlix': manlix
+        '%kernel.project_dir%/templates/bootstrap5': bootstrap5
 when@test:
     twig:
         strict_variables: true

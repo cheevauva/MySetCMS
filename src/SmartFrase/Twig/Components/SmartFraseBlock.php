@@ -9,7 +9,7 @@ use App\SmartFrase\Repository\SmartFraseRepository;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 use Twig\Environment;
 
-#[AsTwigComponent(name: 'SmartFraseBlock', template: 'block/components/block.html.twig')]
+#[AsTwigComponent(name: 'SmartFraseBlock', template: '@theme/block/components/block.html.twig')]
 class SmartFraseBlock
 {
     /** @psalm-suppress PropertyNotSetInConstructor */
@@ -23,7 +23,7 @@ class SmartFraseBlock
 
     public function getText(): string
     {
-        return $this->twig->render('smart_frase/components/frase_content.html.twig', [
+        return $this->twig->render('@theme/smart_frase/components/frase_content.html.twig', [
             'frase' => $this->smartFraseRepository->findRandom(),
         ]);
     }

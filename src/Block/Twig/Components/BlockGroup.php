@@ -10,7 +10,7 @@ use App\Block\Repository\BlockRepository;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 
-#[AsTwigComponent(name: 'BlockGroup', template: 'block/components/block_group.html.twig')]
+#[AsTwigComponent(name: 'BlockGroup', template: '@theme/block/components/block_group.html.twig')]
 class BlockGroup
 {
     public string $group = 'left_blocks';

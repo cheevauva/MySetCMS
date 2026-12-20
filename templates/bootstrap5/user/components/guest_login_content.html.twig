@@ -1,0 +1,36 @@
+{% if error %}
+    <div class="alert alert-danger py-1 px-2 small mb-2">
+        {{ error.messageKey|trans(error.messageData, 'security') }}
+    </div>
+{% endif %}
+
+<form action="{{ path('app_login') }}" method="post">
+    <div class="mb-2">
+        <input
+            type="email"
+            name="_username"
+            value="{{ lastEmail }}"
+            class="form-control form-control-sm"
+            placeholder="Email"
+            required
+        >
+    </div>
+    <div class="mb-2">
+        <input
+            type="password"
+            name="_password"
+            class="form-control form-control-sm"
+            placeholder="Пароль"
+            required
+        >
+    </div>
+
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+    <button type="submit" class="btn btn-primary btn-sm w-100 mb-2">Войти</button>
+</form>
+
+<div class="d-flex justify-content-between small">
+    <a href="{{ path('app_register') }}" class="text-decoration-none">Регистрация</a>
+    <a href="{{ path('app_forgot_password_request') }}" class="text-decoration-none">Забыли пароль?</a>
+</div>

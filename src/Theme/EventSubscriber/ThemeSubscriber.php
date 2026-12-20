@@ -36,13 +36,8 @@ class ThemeSubscriber implements EventSubscriberInterface
             return;
         }
 
-        $currentTheme = $this->themeResolver->getCurrentTheme();
-        
-        $paths = [
-            $this->templatesDir . '/' . $currentTheme,
-            $this->templatesDir,
-        ];
-
-        $this->loader->setPaths($paths);
+//        $currentTheme = $this->themeResolver->getCurrentTheme();
+//
+//        $this->loader->addPath($this->templatesDir . '/' . $currentTheme, 'theme');
     }
 }

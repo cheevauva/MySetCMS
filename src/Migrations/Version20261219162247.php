@@ -34,6 +34,7 @@ final class Version20261219162247 extends AbstractMigration
             INSERT INTO blocks (group_name, title, type, is_enabled, visibility, position)
             VALUES
                 ('left_blocks', 'Пустой блок', 'EmptyBlock', true, 'all', 1),
+                ('left_blocks', 'Вход', 'GuestLoginBlock', true, 'guest', 2),
                 ('right_blocks', 'Случайный умник', 'SmartFraseBlock', true, 'all', 1),
                 ('right_blocks', 'Выбор темы', 'ThemeSwitcherBlock', true, 'all', 2)
         SQL);

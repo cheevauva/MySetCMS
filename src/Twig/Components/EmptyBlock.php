@@ -7,7 +7,7 @@ namespace App\Twig\Components;
 use App\Block\Entity\Block;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 
-#[AsTwigComponent(template: 'block/components/block.html.twig')]
+#[AsTwigComponent(template: '@theme/block/components/block.html.twig')]
 class EmptyBlock
 {
     /** @psalm-suppress PropertyNotSetInConstructor */

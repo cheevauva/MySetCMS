@@ -13,7 +13,7 @@ final class HomeController extends AbstractController
     #[Route('/', name: 'app_home', methods: ['GET'])]
     public function index(): Response
     {
-        return $this->render('base.html.twig', [
+        return $this->render('@theme/base.html.twig', [
             'title' => 'Главная',
         ]);
     }

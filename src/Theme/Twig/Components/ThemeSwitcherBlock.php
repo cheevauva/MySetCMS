@@ -9,7 +9,7 @@ use App\Theme\ThemeResolver;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 use Twig\Environment;
 
-#[AsTwigComponent(name: 'ThemeSwitcherBlock', template: 'block/components/block.html.twig')]
+#[AsTwigComponent(name: 'ThemeSwitcherBlock', template: '@theme/block/components/block.html.twig')]
 class ThemeSwitcherBlock
 {
     /** @psalm-suppress PropertyNotSetInConstructor */
@@ -23,7 +23,7 @@ class ThemeSwitcherBlock
 
     public function getText(): string
     {
-        return $this->twig->render('theme/components/switcher_content.html.twig', [
+        return $this->twig->render('@theme/theme/components/switcher_content.html.twig', [
             'themes' => $this->themeResolver->getAvailableThemes(),
             'currentTheme' => $this->themeResolver->getCurrentTheme(),
         ]);
