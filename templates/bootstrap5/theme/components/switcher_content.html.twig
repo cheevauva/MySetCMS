@@ -1,0 +1,9 @@
+<form action="{{ path('app_theme_switch') }}" method="post">
+    <select name="theme" class="form-select form-select-sm" onchange="this.form.submit()">
+        {% for theme in themes %}
+            <option value="{{ theme }}" {% if theme == currentTheme %}selected{% endif %}>
+                {{ theme }}
+            </option>
+        {% endfor %}
+    </select>
+</form>

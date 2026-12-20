@@ -176,7 +176,6 @@ td.col-center {
 
 td.col-right {
     width: 150px;
-    text-align: right;
 }
 
 /* Внутренние таблицы-блоки (аналог border=0 cellspacing=1 cellpadding=3 bgcolor="#faad1e" width="100%") */

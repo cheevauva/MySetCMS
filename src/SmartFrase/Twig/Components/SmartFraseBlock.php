@@ -23,7 +23,7 @@ class SmartFraseBlock
 
     public function getText(): string
     {
-        return $this->twig->render('block/components/frase_content.html.twig', [
+        return $this->twig->render('smart_frase/components/frase_content.html.twig', [
             'frase' => $this->smartFraseRepository->findRandom(),
         ]);
     }
