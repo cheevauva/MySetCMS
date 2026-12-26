@@ -79,6 +79,13 @@ class Block
         return $this->position;
     }
 
+    public function setTitle(string $title): static
+    {
+        $this->title = $title;
+
+        return $this;
+    }
+
     public function setPosition(int $position): static
     {
         $this->position = $position;
@@ -89,6 +96,18 @@ class Block
     public function setContent(string $content): static
     {
         $this->content = $content;
+
+        return $this;
+    }
+
+    public function setGroupName(string $groupName): void
+    {
+        $this->groupName = $groupName;
+    }
+
+    public function setIsEnabled(bool $enabled): static
+    {
+        $this->isEnabled = $enabled;
 
         return $this;
     }

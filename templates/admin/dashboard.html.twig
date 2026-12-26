@@ -1,0 +1,28 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}Панель управления{% endblock %}
+
+{% block main %}
+    <div class="row g-3">
+        {% for item in ea.mainMenu.items %}
+            {# Пропускаем секции-разделители и саму ссылку на главную страницу дашборда #}
+            {% if not item.isMenuSection and not item.selected %}
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                {% if item.icon %}
+                                    <i class="{{ item.icon }} me-2"></i>
+                                {% endif %}
+                                {{ item.label|trans }}
+                            </h5>
+                            <a href="{{ item.linkUrl }}" class="btn btn-primary mt-2">
+                                Перейти
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+{% endblock %}

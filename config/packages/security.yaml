@@ -1,4 +1,6 @@
 security:
+    access_control:
+      - { path: ^/admin, roles: ROLE_ADMIN }
     password_hashers:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
 

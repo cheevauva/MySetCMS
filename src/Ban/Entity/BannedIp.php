@@ -30,15 +30,9 @@ class BannedIp
     #[ORM\Column]
     private DateTimeImmutable $createdAt;
 
-    public function __construct(
-        string $ip,
-        ?DateTimeImmutable $expiresAt = null,
-        ?string $reason = null,
-    ) {
-        $this->ip = $ip;
-        $this->expiresAt = $expiresAt;
-        $this->reason = $reason;
-        $this->createdAt = new DateTimeImmutable();
+    public function __construct()
+    {
+        $this->createdAt ??= new DateTimeImmutable();
     }
 
     public function getId(): ?int
@@ -49,6 +43,11 @@ class BannedIp
     public function getIp(): string
     {
         return $this->ip;
+    }
+
+    public function setIp(string $ip): void
+    {
+        $this->ip = $ip;
     }
 
     public function getExpiresAt(): ?DateTimeImmutable
@@ -74,5 +73,10 @@ class BannedIp
     public function getCreatedAt(): DateTimeImmutable
     {
         return $this->createdAt;
+    }
+
+    public function setCreatedAt(DateTimeImmutable $createdAt): void
+    {
+        $this->createdAt = $createdAt;
     }
 }
