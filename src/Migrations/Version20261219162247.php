@@ -36,6 +36,7 @@ final class Version20261219162247 extends AbstractMigration
             VALUES
                 ('left_blocks', 'Простой блок', 'SimpleBlock', true, 'all', 1, 'Привет, мир!'),
                 ('left_blocks', 'Вход', 'GuestLoginBlock', true, 'guest', 2, ''),
+                ('left_blocks', 'Панель действий', 'PanelBlock', true, 'user', 3, ''),
                 ('right_blocks', 'Случайный умник', 'SmartFraseBlock', true, 'all', 1, ''),
                 ('right_blocks', 'Выбор темы', 'ThemeSwitcherBlock', true, 'all', 2, '')
         SQL);

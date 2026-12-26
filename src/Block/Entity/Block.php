@@ -86,6 +86,13 @@ class Block
         return $this;
     }
 
+    public function setType(string $type): static
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
     public function setPosition(int $position): static
     {
         $this->position = $position;
@@ -108,6 +115,13 @@ class Block
     public function setIsEnabled(bool $enabled): static
     {
         $this->isEnabled = $enabled;
+
+        return $this;
+    }
+
+    public function setVisibility(BlockVisibility $visibility): static
+    {
+        $this->visibility = $visibility;
 
         return $this;
     }

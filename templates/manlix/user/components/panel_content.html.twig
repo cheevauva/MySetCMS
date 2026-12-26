@@ -1,0 +1,74 @@
+<script>
+
+    function showddp(id)
+    {
+        ddp = document.getElementById(id);
+        if (ddp.style.visibility == "hidden")
+        {
+            ddp.style.display = "block";
+            ddp.style.visibility = "visible";
+        } else
+        {
+            ddp.style.display = "none";
+            ddp.style.visibility = "hidden";
+        }
+    }
+
+</script>
+{% if this.user %}
+    {% set username = this.user.userIdentifier %}
+    {% set avatarPath = 'images/avatars/noavatar.gif' %}
+
+    <div class="text-center mb-2">
+        <img src="{{ asset(avatarPath) }}" alt="{{ username }}" class="border"><br>
+        <b>Привет, {{ username }}</b>
+    </div>
+    <ul class="list-unstyled">
+        {% if this.isAdmin %}
+            <li>
+                <a style="cursor: pointer;" onclick="showddp('admdd');"><b>Администратор</b></a><br>
+                <div id="admdd" class="admddpanel">
+                    <a href="{{ path('admin') }}">Админпанель</a><br>
+                    <a href="#">Обратная связь</a><br>
+                    <a href="#">Новости</a><br>
+                    <a href="#">Статьи</a><br>
+                    <a href="#">Галерея</a><br>
+                </div>
+            </li>
+        {% endif %}
+
+        <li>
+            <a style="cursor: pointer;" onclick="showddp('pm');"><b>Сообщения</b></a><br>
+            <div id="pm" class="admddpanel">
+                <a href="#"><small>Входящие</small></a><br>
+                <a href="#"><small>Отправить</small></a>
+            </div>
+        </li>
+    </ul>
+
+    <table class="table table-bordered table-sm text-center" style="width: 120px;">
+        <tr>
+            <td><small>Всего: {{ this.totalMessagesCount }}</small></td>
+            <td>
+                <small>Новых: 
+                    {% if this.unreadMessagesCount > 0 %}
+                        <b class="text-danger">{{ this.unreadMessagesCount }}</b>
+                    {% else %}
+                        {{ this.unreadMessagesCount }}
+                    {% endif %}
+                </small>
+            </td>
+        </tr>
+    </table>
+
+    <ul class="list-unstyled">
+        <li>
+            <a style="cursor: pointer;" onclick="showddp('actions');"><b>Действия</b></a><br>
+            <div id="actions" class="admddpanel">
+                <a href="#">Редактировать профиль</a><br>
+                <a href="#">Аватар</a><br>
+                <a href="{{ path('app_logout') }}">Выход</a>
+            </div>
+        </li>
+    </ul>
+{% endif %}
